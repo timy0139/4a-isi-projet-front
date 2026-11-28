@@ -7,6 +7,7 @@ btnRetour.addEventListener("click", function() {
     window.location.href = "index.html";
 });
 
+
 formulaire.addEventListener("submit", async function(event) {
     event.preventDefault(); // empêche le rechargement de la page
 
@@ -20,32 +21,14 @@ formulaire.addEventListener("submit", async function(event) {
         });
 
     const data = await reponse.json();
+
     if (!reponse.ok){
-        document.getElementById("erreurConnexion").innerHTML = data.detail
+        alert("nom d'utilisateur ou mot de passe incorrect")
         return;
     }
-    // Pas de back : on simule la connexion en mémorisant l'email
-    localStorage.setItem("utilisateurConnecte", email);
+
+    //mémorisation des données pour la page suivante
+    localStorage.setItem("utilisateurConnecte", username);
     window.location.href = "index.html";
 
-    
-    if(exist()){
-
-        window.location.href ="index.html"
-
-    }else{
-
-        alert ("Nom d'utilisateur ou mot de passe incorrect!")
-
-    }
-
-    //a faire , route de check sur username et password + re
 });
-
-async function exist(name, password){
-
-    //check si l utilisateur existe + retourne true ou false en fct
-    return true 
-
-    return false
-}
