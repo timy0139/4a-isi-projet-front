@@ -21,12 +21,14 @@ formulaire.addEventListener("submit", async function(event) {
         });
 
     const data = await reponse.json();
+
     if (!reponse.ok){
-        document.getElementById("erreurConnexion").innerHTML = data.detail
+        alert("nom d'utilisateur ou mot de passe incorrect")
         return;
     }
-    // Pas de back : on simule la connexion en mémorisant l'email
-    localStorage.setItem("utilisateurConnecte", email);
+
+    //mémorisation des données pour la page suivante
+    localStorage.setItem("utilisateurConnecte", username);
     window.location.href = "index.html";
 
 });
