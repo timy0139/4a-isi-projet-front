@@ -9,7 +9,13 @@ const form_chgmdp = document.getElementById("changer_mdp")
 
 const btn_valider = document.getElementById("submit")
 
+const form_produit = document.getElementById("ajout_produit")
+
+const valider_ajout_produit = document.getElementById("ajouter_produit")
+
 btn_valider.addEventListener("click", changer_mdp)
+
+valider_ajout_produit.addEventListener("click",addproduct)
 
 
 if(estadmin){
@@ -68,7 +74,47 @@ async function getmdp(){
 
 btn_change.addEventListener("click",function(){
     form_chgmdp.hidden = false
+    form_produit.hidden = true
 
+})
+
+
+async function addproduct(){
+    
+    const nom = document.getElementById("nom_produit").value.trim()
+    const prix = parseFloat(document.getElementById("prix_produit").value)
+    const description = document.getElementById("description_produit").value.trim()
+    const quantite = parseInt(document.getElementById("nbr_produit").value, 10)
+
+    if (prix <0 || quantite <0){
+        alert("prix ou quantité invalide!")
+        return
+    }
+
+    const nouveauProduit = {
+        nom: nom,
+        prix: prix,
+        description: description,
+        quantite: quantite
+    }
+
+    const response = await creerProduit(nouveauProduit)
+
+    alert("Produit créer avec succès!")
+
+}
+
+async function creerProduit(nouveauProduit) {
+
+    //requete API pour création du produit
+    
+}
+
+
+
+btn_ajout_produit.addEventListener("click",function(){
+    form_produit.hidden = false
+    form_chgmdp.hidden = true
 })
 
 btnRetour.addEventListener("click", function() {
