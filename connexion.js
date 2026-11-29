@@ -18,10 +18,11 @@ formulaire.addEventListener("submit", async function(event) {
 
     try{
     const reponse = await fetch(`${API_URL}/auth/login`, {
-        method: "POST",
-        headers: { "content-type": "application/json"},
-        body: JSON.stringify({username, password}),
-        });
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify({ username, password }),
+});
 
     const data = await reponse.json();
 
