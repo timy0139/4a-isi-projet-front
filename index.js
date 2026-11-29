@@ -1,7 +1,18 @@
 const API_URL = "http;//127.0.0.1:8000";
 let currentUser = null;
 
+
+const btnCreaCompte = document.getElementById("btnCreaCompte");
+const btnConnexion = document.getElementById("btnConnexion");
+const btnParametres = document.getElementById("btnParametres");
+const btnCommander = document.getElementById("btnCommander");
+
+// Vérification de la connexion au chargement de la page
+const utilisateur = localStorage.getItem("utilisateurConnecte");
+
+/*
 document.addEventListener("DOMContentLoaded",init)
+
 
 async function init() {
     currentUser = await fetchCurrentUser();
@@ -9,33 +20,32 @@ async function init() {
 }
 
 async function estConnecte() {
-    /*try {
+    try {
         const reponse = await fetch("/me", { credentials: "include" });
         return reponse.ok; // 200 = connecté, 401 = non connecté
     } catch (e) {
         return false; // serveur injoignable : on considère l'utilisateur déconnecté
-    }*/
-   return false
+    }
+   return true
+}
+*/
+
+
+if (true) {
+    // Utilisateur connecté : on masque connexion/inscription et on affiche les actions
+    btnCreaCompte.hidden = true;
+    btnConnexion.hidden = true;
+    btnParametres.hidden = false;
+    btnCommander.hidden = false;
+} else {
+    // Utilisateur non connecté : état par défaut
+    btnCreaCompte.hidden = false;
+    btnConnexion.hidden = false;
+    btnParametres.hidden = true;
+    btnCommander.hidden = true;
 }
 
 
-function afficherSelonConnexion(estConnecte) {
-    //affiche ou non les bouttons en fct de l état de la connexion
-    document.getElementById("btnConnexion").hidden = estConnecte;
-    document.getElementById("btnCreaCompte").hidden = estConnecte;
-    document.getElementById("btnCommander").hidden = !estConnecte;
-    document.getElementById("btnParametres").hidden = !estConnecte;
-}
-
-
-
-function afficherSelonConnexion(estConnecte) {
-    //affiche ou non les bouttons en fct de l état de la connexion
-    document.getElementById("btnConnexion").hidden = estConnecte;
-    document.getElementById("btnCreaCompte").hidden = estConnecte;
-    document.getElementById("btnCommander").hidden = !estConnecte;
-    document.getElementById("btnParametres").hidden = !estConnecte;
-}
 
 btnCreaCompte.addEventListener("click", function() {
         window.location.href = "creation-compte.html";
