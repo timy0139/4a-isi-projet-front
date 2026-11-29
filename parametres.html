@@ -16,7 +16,7 @@
     <div id="changementmdp" >
         <form id="changer_mdp" hidden>
 
-        <h2>Changer le mot de passe</h2>
+        <h2>Changer le mot de passe :</h2>
             <input type="password" id="ancienMdp" placeholder="Ancien mot de passe" required>
             <input type="password" id="nouveauMdp" placeholder="Nouveau mot de passe" required>
             <input type="password" id="confirmerMdp" placeholder="Confirmer le nouveau mot de passe" required>
@@ -25,6 +25,29 @@
         </form>
     </div>
 
+    <div>
+        <form id = "ajout_produit" hidden>
+
+            <h2>Ajouter un produit :</h2>
+            <input id="nom_produit" required placeholder="nom">
+            <input id="prix_produit" required placeholder="prix">
+            <input id="description_produit" required placeholder="description">
+            <input id="nbr_produit" required placeholder="quantité">
+            <button id="ajouter_produit">Valider</button>
+        </form>
+    </div>
+
+    <div>
+        <form id="ajout_menu" hidden>
+            <h2>Ajouter un menu :</h2>
+            <input id="nom_menu" required placeholder="nom">
+            <input id="prix_menu" required placeholder="prix">
+            <input id="description_menu" required placeholder="description">
+            <input id="produits_menu" required placeholder="produits (ex: Burger, Frites)">
+            <button id="ajouter_menu">Valider</button>
+        </form>
+    </div>
+    
     <script src="parametres.js"></script>
 </body>
 </html>
