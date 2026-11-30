@@ -1,6 +1,10 @@
 # 4a-isi-projet-front
 Front du tp 5 de ISI
 
+Lien vers la DB : https://github.com/timy0139/4a-isi-projet-db
+
+Lien vers le Backend : https://github.com/timy0139/4a-isi-projet-back
+
 Documentation du Front de Pol-eat-ech
 
 1/ vue d'ensemble du projet 
