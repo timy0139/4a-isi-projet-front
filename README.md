@@ -29,3 +29,15 @@ Documentation du Front de Pol-eat-ech
   Si on se connecte avec un compte administrateur, alors on accès au interface pour modifier les produits/menus, en ajouter ...
 
 
+3/ Communication avec la base de donnée via le BACK :
+
+
+| Action | État | Endpoint |
+|---|---|---|
+| Connexion | Implémenté | `POST /auth/login` avec `{ username, password }` |
+| Session courante | En commentaire | `GET /me` |
+| Création de compte | Stub | à définir (renvoie le mot de passe généré) |
+| Vérif. username existant | Stub | à définir |
+| Changement de mot de passe | Stub | à définir |
+| Création produit / menu | Stub | à définir |
+| Liste menus / produits | À faire | à définir |
