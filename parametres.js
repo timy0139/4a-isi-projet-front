@@ -1,156 +1,181 @@
+// parametres.js
+const API_URL = "http://127.0.0.1:8000";
 
 const btnRetour = document.getElementById("btnRetour");
 const btnDeconnexion = document.getElementById("btnDeconnexion");
-const btn_change = document.getElementById("btnmdpchang")
-const btn_ajout_produit = document.getElementById("btnajout_produit")
-const btn_ajout_menu = document.getElementById("btnajout_menu")
+const btnChange = document.getElementById("btnmdpchang");
+const btnAjoutProduit = document.getElementById("btnajout_produit");
+const btnAjoutMenu = document.getElementById("btnajout_menu");
 
-const form_chgmdp = document.getElementById("changer_mdp")
+const formChgMdp = document.getElementById("changer_mdp");
+const formProduit = document.getElementById("ajout_produit");
+const formMenu = document.getElementById("ajout_menu");
+const conteneurProduitsMenu = document.getElementById("liste_produits_menu");
 
-const btn_valider = document.getElementById("submit")
-const form_produit = document.getElementById("ajout_produit")
-const valider_ajout_produit = document.getElementById("ajouter_produit")
+document.addEventListener("DOMContentLoaded", initParametres);
 
-const form_menu = document.getElementById("ajout_menu")
-const valider_ajout_menu = document.getElementById("ajouter_menu")
-const conteneur_produits_menu = document.getElementById("liste_produits_menu")
+async function initParametres() {
+    const reponse = await fetch(`${API_URL}/auth/current`, {
+        credentials: "include",
+    });
 
-btn_valider.addEventListener("click", changer_mdp)
-
-valider_ajout_produit.addEventListener("click",addproduct)
-
-valider_ajout_menu.addEventListener("click", addmenu);
-
-
-    
-if(estadmin()){
-    btn_ajout_menu.hidden = false
-    btn_ajout_produit.hidden = false
-}
-
-
-async function estadmin() {
-
-
-    //vérif si adlin ou non via api
-
-    return true 
-    
-}
-
-
-// mot de passe
-async function changer_mdp(){
-    
-    const ancienMdp = document.getElementById("ancienMdp").value
-    const nouveauMdp = document.getElementById("nouveauMdp").value
-    const confirmerMdp = document.getElementById("confirmerMdp").value
-
-    if (nouveauMdp == ancienMdp){
-        alert("ne pas remplacer le mod de passe par lui mème IDIOT !")
-        return
-    }
-    if (nouveauMdp != confirmerMdp){
-        alert("Rensigner deux fois le mème mot de passe!")
-        return
+    if (!reponse.ok) {
+        window.location.href = "connexion.html";
+        return;
     }
 
-    if (ancienMdp == await getmdp()){
-
-        const response = await modifmdp(nouveauMdp)
-        
-        return 
-
-    }else {
-        alert ("mauvais mot de passe !")
-        return
+    const user = await reponse.json();
+    if (user.is_admin) {
+        btnAjoutProduit.hidden = false;
+        btnAjoutMenu.hidden = false;
+        await chargerProduitsPourMenu();
     }
 }
 
-async function modifmdp(newmdp) {
+async function chargerProduitsPourMenu() {
+    const reponse = await fetch(`${API_URL}/product`);
+    if (!reponse.ok) return;
 
-    
+    const produits = await reponse.json();
+    conteneurProduitsMenu.innerHTML = "";
+    for (const p of produits) {
+        const label = document.createElement("label");
+        label.style.display = "block";
+        label.innerHTML = `<input type="checkbox" value="${p.id}"> ${p.name} (${p.price.toFixed(2)} €)`;
+        conteneurProduitsMenu.appendChild(label);
+    }
 }
 
-async function getmdp(){
+// Affichage des formulaires
+btnChange.addEventListener("click", () => {
+    formChgMdp.hidden = false;
+    formProduit.hidden = true;
+    formMenu.hidden = true;
+});
 
-    //appel ver API ou remplacer par une comparaison dans le back pour + de sécu
-    return "mdp"
-}
+btnAjoutProduit.addEventListener("click", () => {
+    formProduit.hidden = false;
+    formChgMdp.hidden = true;
+    formMenu.hidden = true;
+});
 
+btnAjoutMenu.addEventListener("click", () => {
+    formMenu.hidden = false;
+    formChgMdp.hidden = true;
+    formProduit.hidden = true;
+});
 
+// Changement de mot de passe -> PUT /auth/password
+formChgMdp.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const oldPassword = document.getElementById("ancienMdp").value;
+    const newPassword = document.getElementById("nouveauMdp").value;
+    const confirmPassword = document.getElementById("confirmerMdp").value;
 
-btn_change.addEventListener("click",function(){
-    form_chgmdp.hidden = false
-    form_produit.hidden = true
-    form_menu.hidden = true
-
-})
-
-//ajout de produit
-
-async function addproduct(){
-    
-    const nom = document.getElementById("nom_produit").value.trim()
-    const prix = parseFloat(document.getElementById("prix_produit").value)
-    const description = document.getElementById("description_produit").value.trim()
-    const quantite = parseInt(document.getElementById("nbr_produit").value, 10)
-
-    if (prix <0 || quantite <0){
-        alert("prix ou quantité invalide!")
-        return
+    if (newPassword !== confirmPassword) {
+        alert("Les deux nouveaux mots de passe ne correspondent pas !");
+        return;
     }
 
-    const nouveauProduit = {
-        nom: nom,
-        prix: prix,
-        description: description,
-        quantite: quantite
+    const reponse = await fetch(`${API_URL}/auth/password`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({
+            old_password: oldPassword,
+            new_password: newPassword,
+        }),
+    });
+
+    const data = await reponse.json();
+    if (!reponse.ok) {
+        alert(data.detail || "Erreur lors du changement de mot de passe");
+        return;
     }
 
-    const response = await creerProduit(nouveauProduit)
+    alert("Mot de passe mis à jour !");
+    formChgMdp.reset();
+    formChgMdp.hidden = true;
+});
 
-    alert("Produit créer avec succès!")
+// Création d'un produit -> POST /product
+formProduit.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const payload = {
+        name: document.getElementById("nom_produit").value.trim(),
+        price: parseFloat(document.getElementById("prix_produit").value),
+        description: document.getElementById("description_produit").value.trim() || null,
+        stock: parseInt(document.getElementById("nbr_produit").value, 10),
+        is_available: parseInt(document.getElementById("nbr_produit").value, 10) > 0,
+    };
 
-}
+    const reponse = await fetch(`${API_URL}/product`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify(payload),
+    });
 
-async function creerProduit(nouveauProduit) {
+    const data = await reponse.json();
+    if (!reponse.ok) {
+        alert(data.detail || "Erreur lors de la création du produit");
+        return;
+    }
 
-    //requete API pour création du produit
-    
-}
+    alert(`Produit "${data.name}" créé avec succès !`);
+    formProduit.reset();
+    formProduit.hidden = true;
+    await chargerProduitsPourMenu();
+});
 
+// Création d'un menu -> POST /menu
+formMenu.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const coches = conteneurProduitsMenu.querySelectorAll("input[type='checkbox']:checked");
+    const productIds = Array.from(coches).map((cb) => parseInt(cb.value, 10));
 
+    if (productIds.length === 0) {
+        alert("Sélectionne au moins un produit pour le menu.");
+        return;
+    }
 
-btn_ajout_produit.addEventListener("click",function(){
-    form_produit.hidden = false
-    form_chgmdp.hidden = true
-    form_menu.hidden = true
-})
+    const payload = {
+        name: document.getElementById("nom_menu").value.trim(),
+        price: parseFloat(document.getElementById("prix_menu").value),
+        description: document.getElementById("description_menu").value.trim() || null,
+        available_from: document.getElementById("debut_menu").value,
+        available_to: document.getElementById("fin_menu").value,
+        product_ids: productIds,
+    };
 
-//ajout de menu
+    const reponse = await fetch(`${API_URL}/menu`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify(payload),
+    });
 
+    const data = await reponse.json();
+    if (!reponse.ok) {
+        alert(data.detail || "Erreur lors de la création du menu");
+        return;
+    }
 
-btn_ajout_menu.addEventListener("click",function(){
-    form_menu.hidden = false
-    form_chgmdp = true
-    form_produit = true
-})
+    alert(`Menu "${data.name}" créé avec succès !`);
+    formMenu.reset();
+    formMenu.hidden = true;
+});
 
-async function addmenu(){
-
-
-}
-
-
-
-//retour sur index
-
-btnRetour.addEventListener("click", function() {
+// Navigation et déconnexion -> POST /auth/logout
+btnRetour.addEventListener("click", () => {
     window.location.href = "index.html";
 });
 
-btnDeconnexion.addEventListener("click", function() {
+btnDeconnexion.addEventListener("click", async () => {
+    await fetch(`${API_URL}/auth/logout`, {
+        method: "POST",
+        credentials: "include",
+    });
     localStorage.removeItem("utilisateurConnecte");
     window.location.href = "index.html";
 });
