@@ -11,6 +11,8 @@
     <button id="btnmdpchang">Changer de mot de passe</button>
     <button id="btnajout_produit" hidden>Ajouter Produits</button>
     <button id="btnajout_menu" hidden>Ajouter menu</button>
+    <button id="btnsuppr_produit" hidden>Supprimer produit</button>
+    <button id="btnsuppr_menu" hidden>Supprimer menu</button>
     
 
     <div id="changementmdp" >
@@ -51,6 +53,27 @@
             <button type="submit">Valider</button>
         </form>
     </div>
+
+    <div>
+        <form id="suppr_produit" hidden>
+            <h2>Supprimer un produit :</h2>
+            <select id="select_produit_suppr" required>
+                <option value=""> Choisir un produit</option>
+            </select>
+            <button type="submit">Supprimer définitivement</button>
+        </form>
+    </div>
+
+    <div>
+        <form id="suppr_menu" hidden>
+            <h2>Supprimer un menu :</h2>
+            <select id="select_menu_suppr" required>
+                <option value="">Choisir un menu</option>
+            </select>
+            <button type="submit">Supprimer définitivement</button>
+        </form>
+    </div>
+
     
     <script src="parametres.js"></script>
 </body>
