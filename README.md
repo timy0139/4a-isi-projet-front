@@ -8,6 +8,22 @@ Documentation du Front de Pol-eat-ech
   Chaque page est un ensemble du trio HTML, CSS et JS.
   La navigation entre les page se fait avec window.location.href, et l'état de conexion est gardé dans le localstorage.
 
+flowchart TD
+    index["<b>Accueil</b><br/>index.html / .js / .css<br/>Bandeau, liste des menus et produits"]
+    connexion["<b>Connexion</b><br/>connexion.html / .js / .css<br/>Formulaire de login, appel à l'API"]
+    creation["<b>Création de compte</b><br/>creation-compte.html / .js<br/>Username, mot de passe généré"]
+    parametres["<b>Paramètres</b><br/>parametres.html / .js<br/>Mot de passe, produits, menus (admin)"]
+    commande["<b>Commande</b><br/>commande.html / .js<br/>Squelette avec bouton Retour"]
+
+    index -->|Se connecter| connexion
+    index -->|Créer un compte| creation
+    index -->|Paramètres| parametres
+    index -->|Commander| commande
+    creation -->|Se connecter| connexion
+    connexion -->|Succès ou Retour| index
+    creation -->|Retour| index
+    parametres -->|Retour ou Se déconnecter| index
+    commande -->|Retour| index
 
 2/ Parcours utilisateur
 
