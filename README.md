@@ -40,8 +40,8 @@ Documentation du Front de Pol-eat-ech
 |---|---|---|
 | Connexion | Implémenté | `POST /auth/login` avec `{ username, password }` |
 | Session courante | En commentaire | `GET /me` |
-| Création de compte | Stub | à définir (renvoie le mot de passe généré) |
-| Vérif. username existant | Stub | à définir |
-| Changement de mot de passe | Stub | à définir |
-| Création produit / menu | Stub | à définir |
-| Liste menus / produits | À faire | à définir |
+| Création de compte | En cours | à définir (renvoie le mot de passe généré) |
+| Vérif. username existant | En cours | à définir |
+| Changement de mot de passe | En cours | à définir |
+| Création produit / menu | En cours | à définir |
+| Liste menus / produits | En cours | à définir |
