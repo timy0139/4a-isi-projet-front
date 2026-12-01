@@ -38,13 +38,13 @@ Documentation du Front de Pol-eat-ech
 
 | Action | État | Endpoint |
 |---|---|---|
-| Connexion | Implémenté | `POST /auth/login` avec `{ username, password }` |
-| Session courante | En commentaire | `GET /me` |
-| Création de compte | En cours | à définir (renvoie le mot de passe généré) |
-| Vérif. username existant | En cours | à définir |
-| Changement de mot de passe | En cours | à définir |
-| Création produit / menu | En cours | à définir |
-| Liste menus / produits | En cours | à définir |
+| Connexion | Implémenté |
+| Session courante | En commentaire |
+| Création de compte | Implémenté | 
+| Vérif. username existant | Implémenté |
+| Changement de mot de passe | Implémenté |
+| Création produit / menu | Implémenté | 
+| Liste menus / produits | Implémenté |
 
 
 <img width="2362" height="957" alt="image" src="https://github.com/user-attachments/assets/18fe1b34-e328-425b-b954-4fab57ac3487" />
