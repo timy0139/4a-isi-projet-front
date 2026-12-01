@@ -80,24 +80,24 @@ btnChange.addEventListener("click", () => {
     formChgMdp.hidden = false;
     formProduit.hidden = true;
     formMenu.hidden = true;
-    btnSupprProduit.hidden = true;
-    btnSupprMenu.hidden = true;
+    formSupprProduit.hidden = true;
+    formSupprMenu.hidden = true;
 });
 
 btnAjoutProduit.addEventListener("click", () => {
     formProduit.hidden = false;
     formChgMdp.hidden = true;
     formMenu.hidden = true;
-    btnSupprProduit.hidden = true;
-    btnSupprMenu.hidden = true;
+    formSupprProduit.hidden = true;
+    formSupprMenu.hidden = true;
 });
 
 btnAjoutMenu.addEventListener("click", () => {
     formMenu.hidden = false;
     formChgMdp.hidden = true;
     formProduit.hidden = true;
-    btnSupprProduit.hidden = true;
-    btnSupprMenu.hidden = true;
+    formSupprProduit.hidden = true;
+    formSupprMenu.hidden = true;
 });
 
 btnSupprProduit.addEventListener("click", () => {
