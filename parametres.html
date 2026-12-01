@@ -11,6 +11,8 @@
     <button id="btnmdpchang">Changer de mot de passe</button>
     <button id="btnajout_produit" hidden>Ajouter Produits</button>
     <button id="btnajout_menu" hidden>Ajouter menu</button>
+    <button id="btnsuppr_produit" hidden>Supprimer produit</button>
+    <button id="btnsuppr_menu" hidden>Supprimer menu</button>
     
 
     <div id="changementmdp" >
@@ -26,27 +28,52 @@
     </div>
 
     <div>
-        <form id = "ajout_produit" hidden>
-
+        <form id="ajout_produit" hidden>
             <h2>Ajouter un produit :</h2>
-            <input id="nom_produit" required placeholder="nom">
-            <input id="prix_produit" required placeholder="prix">
-            <input id="description_produit" required placeholder="description">
-            <input id="nbr_produit" required placeholder="quantité">
-            <button id="ajouter_produit">Valider</button>
+            <input id="nom_produit" required placeholder="Nom du produit">
+            <input id="prix_produit" type="number" required placeholder="Prix en €">
+            <input id="description_produit" placeholder="Description">
+            <input id="nbr_produit" type="number" required placeholder="Stock initial">
+            <button type="submit">Valider</button>
         </form>
     </div>
 
     <div>
         <form id="ajout_menu" hidden>
             <h2>Ajouter un menu :</h2>
-            <input id="nom_menu" required placeholder="nom">
-            <input id="prix_menu" required placeholder="prix">
-            <input id="description_menu" required placeholder="description">
-            <input id="produits_menu" required placeholder="produits (ex: Burger, Frites)">
-            <button id="ajouter_menu">Valider</button>
+            <input id="nom_menu" required placeholder="Nom du menu">
+            <input id="prix_menu" type="number" required placeholder="Prix en €">
+            <input id="description_menu" placeholder="Description">
+            <label for="debut_menu">Disponible du :</label>
+            <input id="debut_menu" type="date" required>
+            <label for="fin_menu">Au :</label>
+            <input id="fin_menu" type="date" required>
+            <p>Produits inclus dans le menu :</p>
+            <div id="liste_produits_menu"></div>
+            <button type="submit">Valider</button>
         </form>
     </div>
+
+    <div>
+        <form id="suppr_produit" hidden>
+            <h2>Supprimer un produit :</h2>
+            <select id="select_produit_suppr" required>
+                <option value=""> Choisir un produit</option>
+            </select>
+            <button type="submit">Supprimer définitivement</button>
+        </form>
+    </div>
+
+    <div>
+        <form id="suppr_menu" hidden>
+            <h2>Supprimer un menu :</h2>
+            <select id="select_menu_suppr" required>
+                <option value="">Choisir un menu</option>
+            </select>
+            <button type="submit">Supprimer définitivement</button>
+        </form>
+    </div>
+
     
     <script src="parametres.js"></script>
 </body>
