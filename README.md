@@ -45,3 +45,6 @@ Documentation du Front de Pol-eat-ech
 | Changement de mot de passe | En cours | à définir |
 | Création produit / menu | En cours | à définir |
 | Liste menus / produits | En cours | à définir |
+
+
+<img width="2362" height="957" alt="image" src="https://github.com/user-attachments/assets/18fe1b34-e328-425b-b954-4fab57ac3487" />
